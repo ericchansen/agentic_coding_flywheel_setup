@@ -84,7 +84,7 @@ You've completed the ACFS onboarding.
 
 You now have:
 - A fully configured development VPS
-- Three powerful coding agents
+- Four powerful coding agents
 - A complete coordination toolstack
 - The knowledge to use it all
 

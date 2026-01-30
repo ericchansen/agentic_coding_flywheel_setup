@@ -48,15 +48,15 @@ The installer is **idempotent**—if interrupted, simply re-run it. It will auto
 **ACFS** is a complete system for bootstrapping agentic coding environments:
 
 **Why you'd care:**
-- **Zero to Hero:** Takes complete beginners from "I have a laptop" to "I have Claude/Codex/Gemini agents writing code for me on a VPS"
-- **One-Liner Magic:** A single `curl | bash` command installs 30+ tools, configures everything, and sets up three AI coding agents
+- **Zero to Hero:** Takes complete beginners from "I have a laptop" to "I have Claude/Codex/Gemini/Copilot agents writing code for me on a VPS"
+- **One-Liner Magic:** A single `curl | bash` command installs 30+ tools, configures everything, and sets up four AI coding agents
 - **Vibe Mode:** Pre-configured for maximum velocity—passwordless sudo, dangerous agent flags enabled, optimized shell environment
 - **Battle-Tested Stack:** Includes the complete Dicklesworthstone stack (10 tools + utilities) for agent orchestration, coordination, and safety
 
 **What you get:**
 - Modern shell (zsh + oh-my-zsh + powerlevel10k)
 - All language runtimes (bun, uv/Python, Rust, Go)
-- Three AI coding agents (Claude Code, Codex CLI, Gemini CLI)
+- Four AI coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI)
 - Agent coordination tools (NTM, MCP Agent Mail, SLB)
 - Cloud CLIs (Vault, Wrangler, Supabase, Vercel)
 - And 20+ more developer tools
@@ -88,6 +88,7 @@ graph LR
         CLAUDE["Claude Code"]
         CODEX["Codex CLI"]
         GEMINI["Gemini CLI"]
+        COPILOT["GitHub Copilot CLI"]
     end
 
     LAPTOP --> BROWSER
@@ -98,6 +99,7 @@ graph LR
     CONFIGURED --> CLAUDE
     CONFIGURED --> CODEX
     CONFIGURED --> GEMINI
+    CONFIGURED --> COPILOT
 
     classDef user fill:#e3f2fd,stroke:#90caf9,stroke-width:2px
     classDef wizard fill:#fff8e1,stroke:#ffcc80,stroke-width:2px
@@ -121,7 +123,7 @@ ACFS includes a **step-by-step wizard website** at [agent-flywheel.com](https://
 7. Starting to code with AI agents
 
 ### For Developers
-ACFS is a **one-liner** that transforms any fresh Ubuntu VPS into a fully-configured development environment with modern tooling and three AI coding agents ready to go.
+ACFS is a **one-liner** that transforms any fresh Ubuntu VPS into a fully-configured development environment with modern tooling and four AI coding agents ready to go.
 
 ### For Teams
 ACFS provides a **reproducible, idempotent** setup that ensures every team member's VPS environment is identical—eliminating "works on my machine" for agentic workflows.
@@ -2784,7 +2786,7 @@ Currently, ACFS installs the full suite. Future versions will support:
 
 ### The Problem: The Agentic Coding Barrier
 
-The rise of AI coding agents (Claude Code, Codex CLI, Gemini CLI) has created a new paradigm in software development. These agents can write code, debug issues, and even architect solutions—but only if they have the right environment.
+The rise of AI coding agents (Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI) has created a new paradigm in software development. These agents can write code, debug issues, and even architect solutions—but only if they have the right environment.
 
 **The barrier isn't the agents themselves.** It's the **hours of setup** required to create an environment where agents can actually be productive:
 
@@ -2882,7 +2884,7 @@ Every tool in ACFS earns its place through **concrete productivity gains**:
 
 ### The Compounding Effect
 
-A single agent with basic tooling is useful. Three agents with:
+A single agent with basic tooling is useful. Four agents with:
 - A shared project structure
 - Coordination via Agent Mail
 - Orchestration via NTM
@@ -3285,12 +3287,13 @@ This is why ACFS's "vibe mode" enables passwordless sudo and dangerous agent fla
 
 **3. Multi-Agent Is The Default**
 
-One agent is useful. Three agents working in parallel are transformative.
+One agent is useful. Four agents working in parallel are transformative.
 
 Vibe coding assumes you'll run multiple agents simultaneously:
 - Claude for complex reasoning and architecture
 - Codex for rapid prototyping and refactoring
 - Gemini for documentation and research
+- Copilot for GitHub-integrated workflows and code completion
 
 ACFS provides the coordination layer (Agent Mail, NTM, SLB) that makes this practical.
 

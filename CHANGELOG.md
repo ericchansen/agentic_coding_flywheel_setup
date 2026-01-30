@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One-liner installer for Ubuntu VPS environments
 - Web wizard at agent-flywheel.com for beginners
 - Full Dicklesworthstone stack integration (8 tools)
-- Three AI coding agents: Claude Code, Codex CLI, Gemini CLI
+- Four AI coding agents: Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI
 - Manifest-driven tool definitions
 - Checkpointed, idempotent installation
 - Interactive onboarding TUI

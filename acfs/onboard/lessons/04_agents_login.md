@@ -4,15 +4,16 @@
 
 ---
 
-## The Three Agents
+## The Four Agents
 
-You have three powerful coding agents installed:
+You have four powerful coding agents installed:
 
 | Agent | Command | Alias | Company |
 |-------|---------|-------|---------|
 | Claude Code | `claude` | `cc` | Anthropic |
 | Codex CLI | `codex` | `cod` | OpenAI |
 | Gemini CLI | `gemini` | `gmi` | Google |
+| GitHub Copilot CLI | `copilot` | — | GitHub |
 
 ---
 
@@ -97,6 +98,12 @@ gemini
 ```
 Follow the prompts to authenticate with your Google account.
 
+### GitHub Copilot CLI
+```bash
+copilot
+```
+Follow the browser link to authenticate with your GitHub account. Requires an active GitHub Copilot subscription.
+
 ---
 
 ## Backup Your Credentials!
@@ -107,6 +114,7 @@ After logging in, **immediately** back up your credentials:
 caam backup claude my-main-account
 caam backup codex my-main-account
 caam backup gemini my-main-account
+caam backup copilot my-main-account
 ```
 
 Now you can switch accounts later with:
@@ -132,6 +140,10 @@ cod "Hello! Please confirm you're working."
 
 ```bash
 gmi "Hello! Please confirm you're working."
+```
+
+```bash
+copilot "Hello! Please confirm you're working."
 ```
 
 ---

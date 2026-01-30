@@ -699,6 +699,33 @@ modules:
     verify:
       - ~/.local/bin/gemini --version || ~/.local/bin/gemini --help
 
+  - id: agents.copilot
+    description: GitHub Copilot CLI
+    category: agents
+    phase: 7
+    run_as: target_user
+    optional: false
+    enabled_by_default: true
+    tags: [recommended, agent]
+    dependencies:
+      - lang.bun
+    installed_check:
+      run_as: target_user
+      command: "test -x ~/.local/bin/copilot"
+    install:
+      # Install via bun, then create wrapper that uses bun as runtime (faster than node)
+      # Use --trust to allow postinstall scripts
+      - ~/.bun/bin/bun install -g --trust @github/copilot@latest
+      - |
+        mkdir -p ~/.local/bin
+        cat > ~/.local/bin/copilot << 'WRAPPER'
+        #!/bin/bash
+        exec ~/.bun/bin/bun ~/.bun/bin/copilot "$@"
+        WRAPPER
+        chmod +x ~/.local/bin/copilot
+    verify:
+      - ~/.local/bin/copilot --version || ~/.local/bin/copilot --help
+
   # ============================================================
   # PHASE 8: Cloud & database tools
   # ============================================================
@@ -2072,6 +2099,7 @@ modules:
       - agents.claude
       - agents.codex
       - agents.gemini
+      - agents.copilot
       - cli.modern
     installed_check:
       run_as: target_user
@@ -2097,6 +2125,7 @@ modules:
           "    1:claude   - Claude Code (Anthropic)" \
           "    2:codex    - Codex CLI (OpenAI)" \
           "    3:gemini   - Gemini CLI (Google)" \
+          "    4:copilot  - GitHub Copilot CLI" \
           "" \
           "  TMUX BASICS:" \
           "    Ctrl-b d        - Detach (keep session running)" \
@@ -2108,6 +2137,7 @@ modules:
           "    claude          - Start Claude Code" \
           "    codex           - Start Codex CLI" \
           "    gemini          - Start Gemini CLI" \
+          "    copilot         - Start GitHub Copilot CLI" \
           "" \
           "  PROJECT: /data/projects/my_first_project" \
           "  (Rename with: mv /data/projects/my_first_project /data/projects/NEW_NAME)" \
@@ -2123,6 +2153,7 @@ modules:
           tmux new-window -t "$SESSION_NAME" -n "claude" -c /data/projects/my_first_project
           tmux new-window -t "$SESSION_NAME" -n "codex" -c /data/projects/my_first_project
           tmux new-window -t "$SESSION_NAME" -n "gemini" -c /data/projects/my_first_project
+          tmux new-window -t "$SESSION_NAME" -n "copilot" -c /data/projects/my_first_project
 
           # Send instructions to welcome window
           tmux send-keys -t "$SESSION_NAME:welcome" "cat ~/.acfs/workspace-instructions.txt" Enter

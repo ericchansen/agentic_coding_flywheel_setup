@@ -6,7 +6,7 @@
 # ============================================================
 # Data-only manifest index. Safe to source.
 
-ACFS_MANIFEST_SHA256="31d310a8aa38aaff6425b80d7e54b2f2a0f0e9d4e2000631366c858afa6d7fc9"
+ACFS_MANIFEST_SHA256="75de4f2f332b22f8b2a59d668dec268eece71f78bea96d136b0ee3d89ba1ddf6"
 
 ACFS_MODULES_IN_ORDER=(
   "base.system"
@@ -30,6 +30,7 @@ ACFS_MODULES_IN_ORDER=(
   "agents.claude"
   "agents.codex"
   "agents.gemini"
+  "agents.copilot"
   "tools.vault"
   "db.postgres18"
   "cloud.wrangler"
@@ -92,6 +93,7 @@ declare -gA ACFS_MODULE_PHASE=(
   [agents.claude]="7"
   [agents.codex]="7"
   [agents.gemini]="7"
+  [agents.copilot]="7"
   [tools.vault]="8"
   [db.postgres18]="8"
   [cloud.wrangler]="8"
@@ -154,6 +156,7 @@ declare -gA ACFS_MODULE_DEPS=(
   [agents.claude]="base.system"
   [agents.codex]="lang.bun"
   [agents.gemini]="lang.bun"
+  [agents.copilot]="lang.bun"
   [tools.vault]="base.system"
   [db.postgres18]="base.system"
   [cloud.wrangler]="lang.bun"
@@ -188,7 +191,7 @@ declare -gA ACFS_MODULE_DEPS=(
   [utils.rust_proxy]="lang.rust"
   [utils.aadc]="lang.rust"
   [utils.caut]="lang.rust"
-  [acfs.workspace]="agents.claude,agents.codex,agents.gemini,cli.modern"
+  [acfs.workspace]="agents.claude,agents.codex,agents.gemini,agents.copilot,cli.modern"
   [acfs.onboard]=""
   [acfs.update]=""
   [acfs.doctor]=""
@@ -216,6 +219,7 @@ declare -gA ACFS_MODULE_FUNC=(
   [agents.claude]="install_agents_claude"
   [agents.codex]="install_agents_codex"
   [agents.gemini]="install_agents_gemini"
+  [agents.copilot]="install_agents_copilot"
   [tools.vault]="install_tools_vault"
   [db.postgres18]="install_db_postgres18"
   [cloud.wrangler]="install_cloud_wrangler"
@@ -278,6 +282,7 @@ declare -gA ACFS_MODULE_CATEGORY=(
   [agents.claude]="agents"
   [agents.codex]="agents"
   [agents.gemini]="agents"
+  [agents.copilot]="agents"
   [tools.vault]="tools"
   [db.postgres18]="db"
   [cloud.wrangler]="cloud"
@@ -340,6 +345,7 @@ declare -gA ACFS_MODULE_TAGS=(
   [agents.claude]="recommended,agent"
   [agents.codex]="recommended,agent"
   [agents.gemini]="recommended,agent"
+  [agents.copilot]="recommended,agent"
   [tools.vault]="optional,cloud"
   [db.postgres18]="optional,database"
   [cloud.wrangler]="optional,cloud"
@@ -402,6 +408,7 @@ declare -gA ACFS_MODULE_DEFAULT=(
   [agents.claude]="1"
   [agents.codex]="1"
   [agents.gemini]="1"
+  [agents.copilot]="1"
   [tools.vault]="0"
   [db.postgres18]="0"
   [cloud.wrangler]="0"

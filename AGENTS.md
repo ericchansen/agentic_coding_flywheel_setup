@@ -240,6 +240,7 @@ These are installed on target VPS (not development machine).
 - **Claude Code** — Anthropic's coding agent
 - **Codex CLI** — OpenAI's coding agent
 - **Gemini CLI** — Google's coding agent
+- **GitHub Copilot CLI** — GitHub's coding agent
 
 ### Cloud & Database
 - **PostgreSQL 18** — Database

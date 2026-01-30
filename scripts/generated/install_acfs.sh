@@ -133,6 +133,7 @@ printf '%s\n' "" \
   "    1:claude   - Claude Code (Anthropic)" \
   "    2:codex    - Codex CLI (OpenAI)" \
   "    3:gemini   - Gemini CLI (Google)" \
+  "    4:copilot  - GitHub Copilot CLI" \
   "" \
   "  TMUX BASICS:" \
   "    Ctrl-b d        - Detach (keep session running)" \
@@ -144,6 +145,7 @@ printf '%s\n' "" \
   "    claude          - Start Claude Code" \
   "    codex           - Start Codex CLI" \
   "    gemini          - Start Gemini CLI" \
+  "    copilot         - Start GitHub Copilot CLI" \
   "" \
   "  PROJECT: /data/projects/my_first_project" \
   "  (Rename with: mv /data/projects/my_first_project /data/projects/NEW_NAME)" \
@@ -168,6 +170,7 @@ if ! tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
   tmux new-window -t "$SESSION_NAME" -n "claude" -c /data/projects/my_first_project
   tmux new-window -t "$SESSION_NAME" -n "codex" -c /data/projects/my_first_project
   tmux new-window -t "$SESSION_NAME" -n "gemini" -c /data/projects/my_first_project
+  tmux new-window -t "$SESSION_NAME" -n "copilot" -c /data/projects/my_first_project
 
   # Send instructions to welcome window
   tmux send-keys -t "$SESSION_NAME:welcome" "cat ~/.acfs/workspace-instructions.txt" Enter

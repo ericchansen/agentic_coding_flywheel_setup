@@ -16,10 +16,11 @@ Here's what's installed on your VPS:
 - **A beautiful terminal** with zsh, Oh My Zsh, and Powerlevel10k
 - **Modern CLI tools** like lsd, bat, ripgrep, fzf, and zoxide
 - **Language runtimes** for JavaScript (Bun), Python (uv), Rust, and Go
-- **Three coding agents** ready to help you build:
+- **Four coding agents** ready to help you build:
   - Claude Code (`cc`)
   - Codex CLI (`cod`)
   - Gemini CLI (`gmi`)
+  - GitHub Copilot CLI (`copilot`)
 - **The Dicklesworthstone stack** for agent coordination and memory
 
 ---

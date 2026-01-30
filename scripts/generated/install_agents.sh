@@ -93,7 +93,7 @@ acfs_security_init() {
 }
 
 # Category: agents
-# Modules: 3
+# Modules: 4
 
 # Claude Code
 install_agents_claude() {
@@ -276,12 +276,63 @@ INSTALL_AGENTS_GEMINI
     log_success "agents.gemini installed"
 }
 
+# GitHub Copilot CLI
+install_agents_copilot() {
+    local module_id="agents.copilot"
+    acfs_require_contract "module:${module_id}" || return 1
+    log_step "Installing agents.copilot"
+
+    if [[ "${DRY_RUN:-false}" = "true" ]]; then
+        log_info "dry-run: install: ~/.bun/bin/bun install -g --trust @github/copilot@latest (target_user)"
+    else
+        if ! run_as_target_shell <<'INSTALL_AGENTS_COPILOT'
+~/.bun/bin/bun install -g --trust @github/copilot@latest
+INSTALL_AGENTS_COPILOT
+        then
+            log_error "agents.copilot: install command failed: ~/.bun/bin/bun install -g --trust @github/copilot@latest"
+            return 1
+        fi
+    fi
+    if [[ "${DRY_RUN:-false}" = "true" ]]; then
+        log_info "dry-run: install: mkdir -p ~/.local/bin (target_user)"
+    else
+        if ! run_as_target_shell <<'INSTALL_AGENTS_COPILOT'
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/copilot << 'WRAPPER'
+#!/bin/bash
+exec ~/.bun/bin/bun ~/.bun/bin/copilot "$@"
+WRAPPER
+chmod +x ~/.local/bin/copilot
+INSTALL_AGENTS_COPILOT
+        then
+            log_error "agents.copilot: install command failed: mkdir -p ~/.local/bin"
+            return 1
+        fi
+    fi
+
+    # Verify
+    if [[ "${DRY_RUN:-false}" = "true" ]]; then
+        log_info "dry-run: verify: ~/.local/bin/copilot --version || ~/.local/bin/copilot --help (target_user)"
+    else
+        if ! run_as_target_shell <<'INSTALL_AGENTS_COPILOT'
+~/.local/bin/copilot --version || ~/.local/bin/copilot --help
+INSTALL_AGENTS_COPILOT
+        then
+            log_error "agents.copilot: verify failed: ~/.local/bin/copilot --version || ~/.local/bin/copilot --help"
+            return 1
+        fi
+    fi
+
+    log_success "agents.copilot installed"
+}
+
 # Install all agents modules
 install_agents() {
     log_section "Installing agents modules"
     install_agents_claude
     install_agents_codex
     install_agents_gemini
+    install_agents_copilot
 }
 
 # Run if executed directly
